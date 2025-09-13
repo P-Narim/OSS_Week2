@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout Form</title>
+</head>
+<body>
+
+  <div>
+    <h2>Checkout form</h2>
+    <p>
+      Below is an example form built entirely with Bootstrap’s form controls.
+      Each required form group has a validation state that can be triggered by
+      attempting to submit the form without completing it.
+    </p>
+
+    <div style="display: flex; gap: 40px;">
+      <div style="flex: 2;">
+        <form>
+          <fieldset>
+            <legend>Billing address</legend>
+
+            <div>
+              First name: <input type="text" name="firstname" required>
+              Last name: <input type="text" name="lastname" required>
+            </div>
+
+            <div>
+              Gender:
+              <input type="radio" name="gender" value="male"> Male
+              <input type="radio" name="gender" value="female"> Female
+            </div>
+
+            <div>
+              <label>
+                <input type="checkbox" name="newsletter" value="yes">
+                Subscribe to newsletter
+              </label>
+            </div>
+
+            <div>
+              Delivery date: <input type="date" name="deliverydate">
+            </div>
+
+            <div>
+              Country:
+              <select name="country">
+                <option>Choose...</option>
+                <optgroup label="Asia">
+                  <option>South Korea</option>
+                  <option>China</option>
+                  <option>Japan</option>
+                </optgroup>
+                <optgroup label="Other">
+                  <option>South Africa</option>
+                  <option>United States</option>
+                </optgroup>
+              </select>
+              Zip: <input type="text" name="zip">
+            </div>
+
+            <div>
+              Address details:
+              <textarea name="address" rows="3" placeholder="Enter your address"></textarea>
+            </div>
+
+            <div>
+              Username:
+              <input list="usernames" name="username" placeholder="Choose or type...">
+              <datalist id="usernames">
+                <option value="alpha123">
+                <option value="beta456">
+                <option value="gamma789">
+              </datalist>
+            </div>
+
+            <br>
+            <input type="submit" value="Continue to checkout">
+          </fieldset>
+        </form>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

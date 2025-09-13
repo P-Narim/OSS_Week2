@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout Form </title>
+
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 30px;
+      background-color: #fdf6f0; 
+      color: #4a3c31; 
+    }
+
+    h2, legend {
+      color: #8b4513;
+    }
+
+    form {
+      background: #fff8f0;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(139, 69, 19, 0.2);
+    }
+
+    fieldset {
+      border: 2px solid #d2691e; 
+      border-radius: 8px;
+      padding: 15px;
+    }
+
+    legend {
+      font-weight: bold;
+      padding: 0 8px;
+      color: #a0522d; 
+    }
+
+    div {
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-size: 14px;
+      color: #5c4033; 
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[list],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #deb887; 
+      border-radius: 8px;
+      font-size: 14px;
+      box-sizing: border-box;
+      background-color: #fffaf5; 
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      margin-right: 5px;
+      accent-color: #cd5c5c;
+    }
+
+    input[type="submit"] {
+      background: linear-gradient(135deg, #d2691e, #cd853f);
+      color: #fffaf0;
+      border: none;
+      padding: 10px 18px;
+      font-size: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background: linear-gradient(135deg, #a0522d, #8b4513);
+    }
+
+    select {
+      background-color: #fff5e6;
+    }
+
+    option {
+      background-color: #fffaf0;
+      color: #4a3c31;
+    }
+  </style>
+</head>
+<body>
+
+  <div>
+    <h2>Checkout form</h2>
+    <p>
+        Below is an example form built entirely with Bootstrap’s form controls.
+      Each required form group has a validation state that can be triggered by
+      attempting to submit the form without completing it.
+    </p>
+
+    <div style="display: flex; gap: 40px;">
+      <div style="flex: 2;">
+        <form id="checkoutForm" onsubmit="return validateForm()">
+          <fieldset>
+            <legend>Billing address</legend>
+
+            <div>
+              <label>First name:
+                <input type="text" name="firstname" id="firstname" onkeydown="console.log('Typing first name...')">
+              </label>
+            </div>
+
+            <div>
+              <label>Last name:
+                <input type="text" name="lastname" id="lastname">
+              </label>
+            </div>
+
+            <div>
+              <label>Gender:</label><br>
+              <input type="radio" name="gender" value="male"> Male
+              <input type="radio" name="gender" value="female"> Female
+            </div>
+
+            <div>
+              <label>
+                <input type="checkbox" name="newsletter" value="yes" onchange="alert('Newsletter preference changed!')">
+                Subscribe to newsletter
+              </label>
+            </div>
+
+            <div>
+              <label>Delivery date:
+                <input type="date" name="deliverydate" id="deliverydate">
+              </label>
+            </div>
+
+            <div>
+              <label>Country:
+                <select name="country" id="country" onchange="console.log('Country changed!')">
+                  <option value="">Choose...</option>
+                  <optgroup label="Asia">
+                    <option>South Korea</option>
+                    <option>China</option>
+                    <option>Japan</option>
+                  </optgroup>
+                  <optgroup label="Other">
+                    <option>South Africa</option>
+                    <option>United States</option>
+                  </optgroup>
+                </select>
+              </label>
+            </div>
+
+            <div>
+              <label>Zip:
+                <input type="text" name="zip" id="zip" onmouseover="this.style.background='#ffe4b5'" onmouseout="this.style.background='white'">
+              </label>
+            </div>
+
+            <div>
+              <label>Address details:
+                <textarea name="address" id="address" rows="3" placeholder="Enter your address"></textarea>
+              </label>
+            </div>
+
+            <div>
+              <label>Username:
+                <input list="usernames" name="username" id="username">
+                <datalist id="usernames">
+                  <option value="alpha123">
+                  <option value="beta456">
+                  <option value="gamma789">
+                </datalist>
+              </label>
+            </div>
+
+            <br>
+            <input type="submit" value="Continue to checkout" onclick="return confirm('Are you sure you want to submit?')">
+          </fieldset>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function validateForm() {
+      let firstname = document.getElementById("firstname").value.trim();
+      let lastname = document.getElementById("lastname").value.trim();
+      let country = document.getElementById("country").value;
+      let zip = document.getElementById("zip").value.trim();
+
+      if (firstname === "" || lastname === "") {
+        alert("First name and Last name must be filled out.");
+        return false;
+      }
+      if (country === "") {
+        alert("Please select a country.");
+        return false;
+      }
+      if (zip === "" || isNaN(zip)) {
+        alert("Zip code must be a number.");
+        return false;
+      }
+
+      alert("Form submitted successfully!");
+      return true;
+    }
+  </script>
+
+</body>
+</html>
